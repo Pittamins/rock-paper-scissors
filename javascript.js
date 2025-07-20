@@ -1,8 +1,19 @@
 // create function getComputerChoice {
-// Get random number 1-3
-// If random number = 1 {  let computerChoice === rock }
-// Else if rand num = 2 { computerChoice === paper }
-// Else { computerChoice === scissors }
+function getComputerChoice() {
+    let randNum = Math.floor(Math.random() * 3) + 1;
+    let computerChoice;
+    if (randNum === 1) {
+        computerChoice = "rock";
+    } else if (randNum === 2) {
+        computerChoice = "paper";
+    } else {
+        computerChoice = "scissors";
+    }
+    console.log(computerChoice);
+}
+
+getComputerChoice();
+// console.log(computerChoice);
 // console.log the fn to check it works
 
 // Git Commit
