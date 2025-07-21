@@ -13,17 +13,15 @@ function getComputerChoice() {
 }
 
 getComputerChoice();
-// console.log(computerChoice);
-// console.log the fn to check it works
 
-// Git Commit
+function getHumanChoice() {
+    let humanChoice = prompt("Rock, paper, or scissors?", "");
+    console.log(humanChoice);
+}
 
-// create function getHumanChoice {
-// Prompt “rock, paper, or scissors”
-// Store value as humanChoice
-// console.log to test
+getHumanChoice();
 
-// Git Commit
+// I'm worried I may be understanding the return value of my functions wrong...
 
 // let computerScore = 0
 // Let humanScore = 0
