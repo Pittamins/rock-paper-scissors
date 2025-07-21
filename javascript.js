@@ -26,22 +26,21 @@ getHumanChoice();
 let computerScore = 0;
 let humanScore = 0;
 
-// Git Commit
-
-// create playRound function {
-// Parameters (computerChoice, humanChoice)
-// If ( toLowerCase(humanChoice) === computerChoice ) {
-// console.log(“tie! No winner for this round — please play again”)
-// Else if ( (toLowerCase(humanChoice) === rock && computerChoice === paper) || ( toLowerCase(humanChoice) === paper && computerChoice === scissors ) ||( toLowerCase(humanChoice) === scissors && computerChoice === rock ) ) {
-// console.log(`Computer threw ${computerChoice} — you lose the round!`)
-// CompterScore++
-// Else {
-// console.log(`Computer threw ${computerChoice} — you win the round!`)
-// humanScore++
-// console.log(computerScore) 
-// console.log(humanScore)
-
-// Git Commit
+function playRound(computerChoice, humanChoice) {
+    if (humanChoice.toLowerCase() === computerChoice) {
+        console.log("Tie! No winner for this round: please play again");
+    } else if ( (humanChoice.toLowerCase() === "rock" && computerChoice === "paper") 
+        || (humanChoice.toLowerCase() === "paper" && computerChoice === "scissors") 
+        || (humanChoice.toLowerCase() === "scissors" && computerChoice === "rock") ) {
+            console.log(`Computer threw ${computerChoice}: you lose the round!`);
+            computerScore++;
+        } else {
+            console.log(`Computer threw ${computerChoice}: you win the round!`);
+            humanScore++;
+        }
+    console.log(`Computer Score: ${computerScore}`);
+    console.log(`Human Score ${humanScore}`);
+}
 
 // create function playGame {
 // Move functions so playRound and score variables are declared inside playGame
