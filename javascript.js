@@ -23,8 +23,8 @@ getHumanChoice();
 
 // I'm worried I may be understanding the return value of my functions wrong...
 
-// let computerScore = 0
-// Let humanScore = 0
+let computerScore = 0;
+let humanScore = 0;
 
 // Git Commit
 
