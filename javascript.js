@@ -1,12 +1,3 @@
-
-// I'm worried I may be misunderstanding the return value of my functions... 
-// OH! I think I solved it by returning "rock, paper or scissors" instead of defining them as variable names I've used before...
-// Why does the lesson page suggest using const instead of let for the human and computer selection? is it because the 
-//  intent is to declare these constants within playRound, then have them basically not exist after running the function,
-//  so when you run playRound again they're brand new? if so, how do I do this?
-// I've got a working version, but I'm not sure exactly how the variables are working and why
-// Q: What is the more efficient way of resetting the human and computer Selection variables for each round?
-
 function getComputerChoice() {
     let randNum = Math.floor(Math.random() * 3) + 1;
     let computerChoice;
@@ -16,67 +7,72 @@ function getComputerChoice() {
         return "paper";
     } else {
         return "scissors";
-    }
+    };
 }   
 
-function getHumanChoice() {
-    let choice = prompt("Rock, paper, or scissors?", "");
-    return choice;
-}
+const rock = document.createElement("button");
+const paper = document.createElement("button");
+const scissors = document.createElement("button");
 
-function playGame() {
+rock.textContent = "Rock";
+paper.textContent = "Paper";
+scissors.textContent = "Scissors";
+
+const selection = document.querySelector("#selection");
+selection.appendChild(rock);
+selection.appendChild(paper);
+selection.appendChild(scissors);
+
+rock.addEventListener("click", () => {
+    playRound(getComputerChoice(), "rock");
+});
+paper.addEventListener("click", () => {
+    playRound(getComputerChoice(), "paper");
+});
+scissors.addEventListener("click", () => {
+    playRound(getComputerChoice(), "scissors");
+});
+
+let playerScore = 0;
+let computerScore = 0;
+
+const scoreboard = document.querySelector("#scoreboard");
+const playerScoreboard = document.createElement("div");
+const computerScoreboard = document.createElement("div");
+const roundResults = document.createElement("div");
+const winner = document.createElement("div");
+
+scoreboard.appendChild(playerScoreboard);
+scoreboard.appendChild(computerScoreboard);
+scoreboard.appendChild(roundResults);
+scoreboard.appendChild(winner);
+
+playerScoreboard.textContent = `Player Score: ${playerScore}`;
+computerScoreboard.textContent = `Computer Score: ${computerScore}`;
+roundResults.textContent = "";
+winner.textContent = "";
+
+function playRound(computerChoice, playerChoice) {
     
-    let computerScore = 0;
-    let humanScore = 0;
-    let round = 1;
-
-    function playRound(computerChoice, humanChoice) {
-        
-        if (humanChoice.toLowerCase() === computerChoice) {
-            console.log("Tie! No winner for this round: please play again");
-        } else if ( (humanChoice.toLowerCase() === "rock" && computerChoice === "paper") 
-            || (humanChoice.toLowerCase() === "paper" && computerChoice === "scissors") 
-            || (humanChoice.toLowerCase() === "scissors" && computerChoice === "rock") ) {
-                console.log(`Computer threw ${computerChoice}: you lose the round!`);
-                computerScore++;
-        } else {
-            console.log(`Computer threw ${computerChoice}: you win the round!`);
-            humanScore++;
-        }
-       
-        console.log(`Computer Score: ${computerScore}`);
-        console.log(`Human Score ${humanScore}`);
-        console.log(`Round ${round}`);
-        round++;
-    }
-
-    let humanSelection = getHumanChoice();
-    let computerSelection = getComputerChoice();
-    playRound(computerSelection, humanSelection);
-
-    humanSelection = getHumanChoice();
-    computerSelection = getComputerChoice();
-    playRound(computerSelection, humanSelection);
-
-    humanSelection = getHumanChoice();
-    computerSelection = getComputerChoice();
-    playRound(computerSelection, humanSelection);
-
-    humanSelection = getHumanChoice();
-    computerSelection = getComputerChoice();
-    playRound(computerSelection, humanSelection);
-
-    humanSelection = getHumanChoice();
-    computerSelection = getComputerChoice();
-    playRound(computerSelection, humanSelection);
-    
-    if (computerScore > humanScore) {
-        console.log("Game Over!");
-    } else if (computerScore < humanScore) {
-        console.log("You won the game!")
+    if (playerChoice === computerChoice) {
+        roundResults.textContent = "Tie! No winner for this round: please play again";
+    } else if ( (playerChoice === "rock" && computerChoice === "paper") 
+        || (playerChoice === "paper" && computerChoice === "scissors") 
+        || (playerChoice === "scissors" && computerChoice === "rock") ) {
+            roundResults.textContent = `Computer threw ${computerChoice}: you lose the round!`;
+            computerScore++;
     } else {
-        console.log("Somehow you tied???")
-    }
+        roundResults.textContent = `Computer threw ${computerChoice}: you win the round!`;
+        playerScore++;
+    };    
+};
+
+if (playerScore == 5) {
+    winner.textContent = "CONGRATULATIONS! You Win!";
+} else if (computerScore == 5) {
+    winner.textContent = "GAME OVER";
 }
 
-playGame();
+
+// playerScore and computerScore aren't increasing. Not sure why.
+// I've tried several different syntax and tried moving around elements, but nothing so far worked.
