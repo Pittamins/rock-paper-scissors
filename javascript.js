@@ -48,9 +48,11 @@ rock.addEventListener("click", () => {
     computerScoreboard.textContent = `Computer Score: ${computerScore}`;
     // I tried many different ways to get the score to update and this was
     // the only one that worked. I know there must be better ways, though.
-    rock.disabled = true;
-    paper.disabled = true;
-    scissors.disabled = true;
+    if (playerScore == 5 || computerScore == 5) {
+        rock.disabled = true;
+        paper.disabled = true;
+        scissors.disabled = true;
+    }
     // Is there a way to disable multiple buttons at a time? 
     // I tried getElementById, but couldn't get it to work.
 });
@@ -58,9 +60,11 @@ paper.addEventListener("click", () => {
     playRound(getComputerChoice(), "paper");
     playerScoreboard.textContent = `Player Score: ${playerScore}`;
     computerScoreboard.textContent = `Computer Score: ${computerScore}`;
-    rock.disabled = true;
-    paper.disabled = true;
-    scissors.disabled = true;
+    if (playerScore == 5 || computerScore == 5) {
+        rock.disabled = true;
+        paper.disabled = true;
+        scissors.disabled = true;
+    }
 });
 scissors.addEventListener("click", () => {
     playRound(getComputerChoice(), "scissors");
